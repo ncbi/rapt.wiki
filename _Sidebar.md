@@ -2,7 +2,7 @@
 * [Home](Home)
 * [FAQ](FAQ)
 * [References](References)
-* [LICENSING TERMS](LICENSING20%TERMS)
+* [LICENSING TERMS](LICENSING%20TERMS)
 * [GeneMarkS Software License](GeneMarkS_Software/GeneMarkS_Software_License.txt)
 
 
