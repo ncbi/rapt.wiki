@@ -3,6 +3,6 @@
 * [FAQ](FAQ)
 * [References](References)
 * [LICENSING TERMS](LICENSING TERMS)
-* [GeneMarkS Software License](GeneMarkS_Software/GeneMarkS_Software_License)
+* [GeneMarkS Software License](GeneMarkS_Software/GeneMarkS_Software_License.txt)
 
 
