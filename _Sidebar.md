@@ -1,8 +1,8 @@
 # Table of Contents
-* [Home](Home)
-* [FAQ](FAQ)
+
+* [Home](RAPT%20Home)
+* [GCP RAPT](GCP%20RAPT%20In-depth%20Documentation%20and%20Examples)
+* [Stand-alone RAPT](Standalone%20RAPT%20In-depth%20Documentation%20and%20Recommendations)
+* [FAQs](FAQ)
+* [Licensing terms](LICENSING%20TERMS)
 * [References](References)
-* [LICENSING TERMS](LICENSING%20TERMS)
-* [GeneMarkS Software License](GeneMarkS_Software/GeneMarkS_Software_License.txt)
-
-
