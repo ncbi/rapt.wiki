@@ -1,41 +1,46 @@
 # In-depth Documentation and Examples
 
-This wiki contains step by step examples of installing and running Standalone RAPT command line Docker image on a local machine.  Some basic knowledge of Unix/Linux commands, [NCBI-SKESA](https://github.com/ncbi/SKESA), and [NCBI-PGAP](https://github.com/ncbi/pgap) is useful in completing this tutorial.
+This page contains step by step examples of installing and running *Stand-alone RAPT* command line Docker image on a local machine.  Some basic knowledge of Unix/Linux commands, [NCBI-SKESA](https://github.com/ncbi/SKESA), and [NCBI-PGAP](https://github.com/ncbi/pgap) is useful in completing this tutorial.
 
 # System Requirements
-The machine must satisfy the following minimal requirements:  
+*Stand-alone RAPT* is run on the same machine where `run_rapt.py` is launched, therefore the machine must satisfy the following minimal requirements:  
 •	At least 4GB memory per CPU core  
 •	At least 8 CPU cores and 32 GB memory  
 •	Linux OS preferred, Windows 10 (pro or enterprise version) will also work but extra configuration is required  
-•	Internet connection  
+•	Internet connection
+•	Python installed
 •	Container runner installed (currently supports Docker/Podman/Singularity), Docker is recommended, below is a method to install Docker on a For a Ubuntu Linux machine, with version 18.04 LTS. Your operating system may require different commands. Please visit [Docker](https://docs.docker.com/engine/install/) for details.
 ```bash
-sudo snap install docker
-sudo apt update
-sudo apt install -y docker.io
-sudo usermod -aG docker $USER
-exit
+~$ sudo snap install docker
+~$ sudo apt update
+~$ sudo apt install -y docker.io
+~$ sudo usermod -aG docker $USER
+~$ exit
+```
 **re-log into your machine**
-docker run hello-world
+```
+~$ docker run hello-world
 ```
 
 •	Python installed, below is a method to install python on a linux machine
 ```bash
-sudo apt install python
+~$ sudo apt install python
 ```
 
 •	100GB free storage space on disk  
 
-**You are now ready to install and run RAPT**   
-Download RAPT from our latest [github releases](https://github.com/ncbi/rapt/releases) and extract the Standalone RAPT interface script ```run_rapt.py``` 
+**You are now ready to install and run RAPT** 
 
-Explore ```run_rapt.py```  
-This command will provide instructions and options for running RAPT:
-```bash
-./run_rapt.py -h
+At your command prompt, download the latest release by executing the following commands:
+
 ```
+~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.2.0/rapt-v0.2.0.tar.gz
+~$ tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
+```
+Now you should have the `run_rapt.py` script in your current directory.
 
-Execution information:
+
+Running `run_rapt.py` with `-h` option will provide you instructions and options to run *Stand-alone RAPT*
 ```bash
 ~$ ./run_rapt.py -h
 usage: run_rapt.py [-h] [-a ACXN | -q FASTQ | -v | --test] [--organism ORGA]
@@ -47,7 +52,6 @@ Read Assembly and Annotation Pipeline Tool (RAPT)
 
 optional arguments:
   -h, --help            show this help message and exit
-
   -a ACXN, --submitacc ACXN
                         Run RAPT on an SRA run accession (sra_acxn).
   -q FASTQ, --submitfastq FASTQ
@@ -90,13 +94,14 @@ optional arguments:
   -D {docker,podman,singularity}, --docker {docker,podman,singularity}
                         Use specified docker compatible program to run RAPT
                         image
+~$
 ```
 
 
 ### Reference data
 The default location of reference data is in the current working directory. RAPT will detect whether the proper version of reference data is available and automatically download if not. Downloaded reference data are stored in a version-named sub-directory,  such as input-2020-07-09.build4716, so that multiple versions of reference data can exist side-by-side.  Users who run RAPT regularly may want to store the reference data in a dedicated location, in which case the --refdata-dir switch can be used to specify a location other than the current directory:
 ```bash
-run_rapt.py -q path/to/srr34961277.fastq --organism "Mycoplasma pirum" --strain "ATCC 25960" --refdata-dir path/to/refdata-dir
+~$ run_rapt.py -q path/to/srr34961277.fastq --organism "Mycoplasma pirum" --strain "ATCC 25960" --refdata-dir path/to/refdata-dir
 ```
 
 ### Advanced options
