@@ -7,9 +7,10 @@ This page contains step by step examples of installing and running *Stand-alone 
 •	At least 4GB memory per CPU core  
 •	At least 8 CPU cores and 32 GB memory  
 •	Linux OS preferred, Windows 10 (pro or enterprise version) will also work but extra configuration is required  
-•	Internet connection
-•	Python installed
-•	Container runner installed (currently supports Docker/Podman/Singularity), Docker is recommended, below is a method to install Docker on a For a Ubuntu Linux machine, with version 18.04 LTS. Your operating system may require different commands. Please visit [Docker](https://docs.docker.com/engine/install/) for details.
+•	Internet connection  
+•	Python installed  
+•	Container runner installed (currently supports Docker/Podman/Singularity), Docker is recommended, below is a method to install Docker on a For a Ubuntu Linux machine, with version 18.04 LTS. Your operating system may require different commands. Please visit [Docker] 
+ (https://docs.docker.com/engine/install/) for details.
 ```bash
 ~$ sudo snap install docker
 ~$ sudo apt update
