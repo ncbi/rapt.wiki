@@ -16,5 +16,5 @@ You should now have two scripts in your directory: `run_rapt_gcp.sh` and `run_ra
 * [Stand-alone RAPT](Standalone%20RAPT%20In-depth%20Documentation%20and%20Recommendations): For users with computers meet a set of minimal requirements.
 * [FAQs](FAQ)
 * [Licensing terms](LICENSING%20TERMS)
-* [References](References)
+* [References](References.md)
 
