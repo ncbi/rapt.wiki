@@ -9,18 +9,18 @@ At this time, RAPT only supports [SKESA](https://www.ncbi.nlm.nih.gov/pubmed/302
 
 ### What environments are supported with RAPT?
 At the moment, there are two variations of RAPT;  Google Cloud Platform (GCP) RAPT and Standalone RAPT.
-Please see the respective documentation pages for pre-requisites and instructions: [GCP RAPT](GCP%20RAPT%20In-depth%20Documentation%20and%20Examples), [Standalone RAPT](Standalone%20RAPT%20In-depth%20Documentation%20and%20Recommendations).  
+Please see the respective documentation pages for pre-requisites and instructions: [GCP RAPT](GCP%20RAPT%20In-depth%20Documentation%20and%20Examples), [Standalone RAPT](Standalone%20RAPT%20In-depth%20Documentation%20and%20Recommendations).<br>
 
 ### What information is reported to NCBI?
 For each run of the pipeline, multiple reports will be generated. One at the beginning, and one at the end of each phase of RAPT. These reports help us measure our impact on the community, which in turns helps us get funds, so please report your usage. For more information see the [NCBI privacy policy](https://www.ncbi.nlm.nih.gov/home/about/policies.shtml).  What we collect will look like this:
 
-        1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T12:24:44 rapt_start 
-        1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T12:25:55 skesa_success
-        1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T12:54:22 ani_start 
-        1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T13:24:88 ani_success
-        1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T13:25:44 pgap_start
-        1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T19:46:11 pgap_success
-        1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T19:46:11 rapt_exit
+    1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T12:24:44 rapt_start 
+    1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T12:25:55 skesa_success
+    1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T12:54:22 ani_start 
+    1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T13:24:88 ani_success
+    1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T13:25:44 pgap_start
+    1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T19:46:11 pgap_success
+    1 34.86.175.158 8bd35abb-8a04-4984-9d88-59c349824819 2020-07-10T19:46:11 rapt_exit
 
 ### How do I turn off the NCBI reporting feature?
 Although we recommend always reporting information back to NCBI because this helps us build a better product by understanding usage and errors, you can disable this by adding the following `--no-usage-reporting` to the `run_rapt_gcp.sh` or the `run_rapt.py` job submission command.
@@ -28,7 +28,7 @@ Although we recommend always reporting information back to NCBI because this hel
 ### The taxonomy check step indicates that the organism for my input data is misassigned. What does it mean, and what should I do?
 The [taxonomy check](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6978984/) compares the set of contigs assembled by RAPT to type strain assemblies available in GenBank. A misassignment indicates that the short read sequences passed to RAPT on input come from a different organism than the one provided. 
  - If you have provided a fasta or fastq file with a genus species on input, and if the genus calculated by taxonomy check is different, re-run RAPT with the genus and species suggested by the taxonomy check process. This will guarantee the best annotation quality possible. If the genus is the same but the species is different, there is nothing to do. The annotation produced by RAPT is correct.
-- If you have provided an SRA run on input, please identify another run that fits your needs. Alternatively, you can download the run from SRA and provide the resulting fasta as input to RAPT (`submitfastq` parameter) with the corrected genus species.   
+- If you have provided an SRA run on input, please identify another run that fits your needs. Alternatively, you can download the run from SRA and provide the resulting fasta as input to RAPT (`submitfastq` parameter) with the corrected genus species.<br>
 
 ### I have further questions about PGAP. Where can I find more information?
 See the [PGAP FAQs](https://github.com/ncbi/pgap/wiki/FAQ)
@@ -59,9 +59,9 @@ One possible reason is failure to connect to SRA. Such failures are reported in 
     --timeout SECONDS
       Optional. Set the timeout (seconds) for the job. Default is 86400s (24 hours). If you have a job that does not complete in this time, 
       you can increase the timeout and/or increase your machine type.
-      
+
 ### My run is marked 'Failed', and the message in the log is "Execution failed: selecting resources: selecting region and zone: no available zones: us-central1: CPUS quota too low"
-This message is caused by insufficient compute quota available to your GCP project in the us-central1 zone for RAPT to execute with the default machine: n1-highmem-16. This commonly occur when using a "free GCP" account. The first step is to view your [quotas](https://console.cloud.google.com/iam-admin/quotas). On the line “Compute Engine API – CPUs”, select “All quotas” and find the region(s) where non-zero quota is available. Use the `--regions` parameter to specify a region where you have an alloted quota. You must also select a machine size that is equal or lower than your quota limit, using the `--machine-type` parameter to specify a lower machine size.   
+This message is caused by insufficient compute quota available to your GCP project in the us-central1 zone for RAPT to execute with the default machine: n1-highmem-16. This commonly occur when using a "free GCP" account. The first step is to view your [quotas](https://console.cloud.google.com/iam-admin/quotas). On the line “Compute Engine API – CPUs”, select “All quotas” and find the region(s) where non-zero quota is available. Use the `--regions` parameter to specify a region where you have an alloted quota. You must also select a machine size that is equal or lower than your quota limit, using the `--machine-type` parameter to specify a lower machine size.<br>
 Please note: if you use an instance rather than command shell, the instance is counted as a machine.
  
 ### Can I save money by running RAPT on smaller machines?
@@ -73,20 +73,20 @@ Yes. By default, RAPT runs on n1-highmem-16 machines. The performance gain by sw
 ### How do I run on a GCP instance or virtual machine?
 Follow the set-up instruction for running in a Cloud Shell. 
  
-- On the GCP screen from the last step, click &quot;Compute Engine&quot; or navigate to the &quot;Compute Engine&quot; section by clicking on the navigation menu with the &quot;hamburger icon&quot; (three horizontal lines) on the top left corner.  
+- On the GCP screen from the last step, click &quot;Compute Engine&quot; or navigate to the &quot;Compute Engine&quot; section by clicking on the navigation menu with the &quot;hamburger icon&quot; (three horizontal lines) on the top left corner.<br>
 
- ![](./Images/compute.png)]
-- Click on the blue &quot;CREATE INSTANCE&quot; button on the top bar.  
+    ![](./Images/compute.png)]
+- Click on the blue &quot;CREATE INSTANCE&quot; button on the top bar.<br>
 
- ![](./Images/instance.png)
+    ![](./Images/instance.png)
 
 - Create an image with the default parameters. Give your instance a name for tracking and enable access to all Cloud APIs. Plus look at the expense for record keeping.
 
-- Click the blue &quot;Create&quot; button. This will create and start the VM.  
+- Click the blue &quot;Create&quot; button. This will create and start the VM.<br>
 
- ![](./Images/instance-paramerters.png) 
+    ![](./Images/instance-paramerters.png) 
  
-SSH into your instance.
+- SSH into your instance.
 
 
 
