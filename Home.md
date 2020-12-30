@@ -5,7 +5,7 @@ RAPT is a NCBI pipeline designed for assembling and annotating short genomic seq
 
 RAPT is implemented as a *docker image* for maximal portability. The image is hosted at dockerhub and is publicly accessible. Command line interface scripts are provided on github for download. Copy and paste the following command lines at your linux prompt to download and extract the files:
 ```
-curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.2.2/rapt-v0.2.2.tar.gz
+curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v2.2.6/rapt-v2.2.6.tar.gz
 tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 
