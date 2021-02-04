@@ -1,11 +1,11 @@
 # Read Assembly and Annotation Pipeline Tool (RAPT) – Documentation
 RAPT is a NCBI pipeline designed for assembling and annotating short genomic sequencing reads obtained from bacterial or archaeal isolates. RAPT consists of two major components, [SKESA](https://github.com/ncbi/SKESA) and [PGAP](https://github.com/ncbi/pgap). SKESA is a *de novo* assembler for microbial genomes based on DeBruijn graphs. PGAP is a prokaryotic genome annotation pipeline that combines *ab initio* gene prediction algorithms with homology-based methods. RAPT takes an SRA run or a fasta or fastq file of Illumina reads as input and produces an assembled and annotated genome. 
 
-![RAPT](Images/RAPT_context2.png)
+![RAPT](Images/RAPT_context4.png)
 
 RAPT is implemented as a *docker image* for maximal portability. The image is hosted at dockerhub and is publicly accessible. Command line interface scripts are provided on github for download. Copy and paste the following command lines at your linux prompt to download and extract the files:
 ```
-curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v1.2.3/rapt-v1.2.3.tar.gz
+curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.3.0/rapt-v0.3.0.tar.gz
 tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 

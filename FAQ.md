@@ -30,6 +30,9 @@ The [taxonomy check](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6978984/) comp
  - If you have provided a fasta or fastq file with a genus species on input, and if the genus calculated by taxonomy check is different, re-run RAPT with the genus and species suggested by the taxonomy check process. This will guarantee the best annotation quality possible. If the genus is the same but the species is different, there is nothing to do. The annotation produced by RAPT is correct.
 - If you have provided an SRA run on input, please identify another run that fits your needs. Alternatively, you can download the run from SRA and provide the resulting fasta as input to RAPT (`submitfastq` parameter) with the corrected genus species.<br>
 
+### Can I make sure RAPT stops if the taxonomy check indicates my sample may be misassinged or contaminated?
+Yes. Add the flag `--stop-on-errors` to the `run_rapt_gcp.sh` or the `run_rapt.py` job submission command and RAPT will stop if the taxonomy check indicates the species assigned to the reads is incorrect or if the read set is contaminated. 
+
 ### I have further questions about PGAP. Where can I find more information?
 See the [PGAP FAQs](https://github.com/ncbi/pgap/wiki/FAQ)
 
