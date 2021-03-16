@@ -8,7 +8,7 @@ Please see our [wiki page](https://github.com/ncbi/rapt/wiki) for References, Li
        * [Starting from an SRA run](#example-sra-run)<br>
        * [Starting from fastq or fasta files](#example-fastx)<br>
    * [Review the output](#rapt-output)<br>
-   * [Additional information]("additional-info")<br>
+   * [Additional information](#additional-info)<br>
 
 <a name="system-requirements"></a>
 # System Requirements
@@ -31,7 +31,8 @@ Please see our [wiki page](https://github.com/ncbi/rapt/wiki) for References, Li
   re-log into your machine<br>
     ```
     ~$ docker run hello-world
-    ```   
+    ``` 
+ - On some systems you may need to increase `ulimit -n`. `ulimit -n 8192` has worked well for us.<br>
  - Python 3 installed. Below is a method to install python on a linux machine   
     ```
     ~$ sudo apt install python
@@ -43,7 +44,7 @@ You are now ready to run RAPT.<br>
 1. Log into the machine where you wish to run RAPT   
 2. At your command prompt, download the latest release by executing the following commands:<br>  
 ```
-~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.3.0/rapt-v0.3.0.tar.gz
+~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.3.1/rapt-v0.3.1.tar.gz
 ~$ tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 Now you should have the `run_rapt.py` script in your current directory.<br>
@@ -199,7 +200,16 @@ If multiple runners are installed (highly discouraged), you can specify a partic
     Specify the maximal number of CPUs the container should use.<br>
 * ```-m MAXMEM, --memory MAXMEM```<br>
     Specify the maximal amount of memory (in GB) the container should use. Note: Singularity does not support dynamic resource limitation so the above options have no effect.
+* ```--network NETWORK```<br>
+    Specify the network the container should use. Note: Only supported for Docker
     
+## Network considerations (Docker-Specific)
+
+Some users may find that their local default configuration of Docker cannot send or receive data.   To test network function, first bring up an interactive shell: 
+```> docker run -it xxxxx bash``` where xxxxx specifies docker image.  Then, check for access within this interactive Docker shell, one way to do that: 
+```> curl -o /dev/null https://www.ncbi.nlm.nih.gov ; echo $? ```   response of 0 indicates successful retrieval, other response indicates failure.
+If this indicates failure, [Docker networking documentation](https://docs.docker.com/network/)  may be helpful.  Some users may find that using the host network is workable on a local machine without other docker instances running (that is, invoking  ```docker --network host run -it xxxxx bash```)  Once a working network has been identified or configured, it can be specified using the ```--network``` advanced option to ```run_rapt.py```, above.
+
 ## Firewall requirements
 It will be necessary to allow egress to the NCBI network services used by rapt for SRA access.<br>
 
@@ -234,5 +244,6 @@ sra-download.ncbi.nlm.nih.gov
 165.112.9.0/24, netmask 255.255.255.0
 ```
 <br>
+
 
 If you have other questions, please visit our [FAQs page](FAQ).
