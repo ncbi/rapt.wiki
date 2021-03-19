@@ -52,7 +52,7 @@ Please see our [wiki page](https://github.com/ncbi/rapt/wiki) for References, Li
 2.  Invoke a Cloud Shell
 3.	At your Cloud Shell prompt, download the latest release by executing the following commands:<br>
 ```
-~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.3.1/rapt-v0.3.1.tar.gz
+~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.3.2/rapt-v0.3.2.tar.gz
 ~$ tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 Now you should have the `run_rapt_gcp.sh` script in your current directory.
@@ -113,7 +113,7 @@ Job creation commands:
         --machine-type TYPE
             Optional. Specify the type of google cloud virtual machine to run this job
             (see Google documentation, https://cloud.google.com/compute/docs/machine-types).
-            Default is "n1-highmem-16", which is suitable for most jobs.
+            Default is "n1-highmem-8", which is suitable for most jobs.
         --boot-disk-size NUM
             Optional. Set the size (in Gb) of boot disk for the virtual machine. Default
             size is 128.
