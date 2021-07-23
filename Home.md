@@ -7,7 +7,7 @@ Watch [this short webinar](https://www.youtube.com/watch?v=7trM1pKAVXQ) to get s
 
 RAPT is implemented as a *Docker image* for maximal portability. The image is hosted at dockerhub and is publicly accessible. Command line interface scripts are provided on github for download. Copy and paste the following command lines at your linux prompt to download and extract the files:
 ```
-curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.3.2/rapt-v0.3.2.tar.gz
+curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.4.0/rapt-v0.4.0.tar.gz
 tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 
