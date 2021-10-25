@@ -52,7 +52,7 @@ Please see our [wiki page](https://github.com/ncbi/rapt/wiki) for References, Li
 2.  Invoke a Cloud Shell
 3.	At your Cloud Shell prompt, download the latest release by executing the following commands:<br>
 ```
-~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.4.1/rapt-v0.4.1.tar.gz
+~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.4.2/rapt-v0.4.2.tar.gz
 ~$ tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 Now you should have the `run_rapt_gcp.sh` script in your current directory.
