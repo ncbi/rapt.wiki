@@ -30,6 +30,26 @@ The [taxonomy check](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6978984/) comp
  - If you have provided a fasta or fastq file with a genus species on input, and if the genus calculated by taxonomy check is different, re-run RAPT with the genus and species suggested by the taxonomy check process. This will guarantee the best annotation quality possible. If the genus is the same but the species is different, there is nothing to do. The annotation produced by RAPT is correct.
 - If you have provided an SRA run on input, please identify another run that fits your needs. Alternatively, you can download the run from SRA and provide the resulting fasta as input to RAPT (`submitfastq` parameter) with the corrected genus species.<br>
 
+### Can I make sure RAPT stops if the taxonomy check indicates my sample may be misassinged or contaminated?
+Yes. Add the flag `--stop-on-errors` to the `run_rapt_gcp.sh` or the `run_rapt.py` job submission command and RAPT will stop if the taxonomy check indicates the species assigned to the reads is incorrect or if the read set is contaminated. 
+
+### What is the cost of running RAPT?
+The cost of running RAPT increases roughly linearly with the size of the genome assembled from the read set provided on input. Below are examples of inputs and their runtimes on GCP `n1-highmem-8` (8-CPU) machines. For reference, dollar cost of renting such machines can be derived from the [current Google virtual machine cost structure](https://cloud.google.com/compute/vm-instance-pricing). 
+             
+|  SRA run  | Species               | Size of genome produced (Mb) |Runtime (min)|
+| ----------|-----------------------|------------------------------|-------|
+|SRR11101319|Campylobacter jejuni   |1.9                           |58     |
+|SRR11147196|Listeria monocytogenes |3                             |113    |
+|SRR4457405	|Clostridium perfringens|3.7	                       |97     |
+|ERR4436589	|Acinetobacter baumanii |4                             |104    |
+|SRR12431019|Salmonella enterica	|4.8                           |109    |
+|ERR2116816	|Enterobacter cloacae   |4.9	                       |124    |
+|ERR4338267 |Salmonella enterica	|5.1	                       |127    |
+|SRR6048050 |Pseudomonas aeruginosa	|6.5	                       |171    |
+|SRR11046561|Klebsiella oxytoca	    |6.6	                       |173    |
+|ERR1974692	|Pseudomonas aeruginosa	|7.3	                       |193    |
+
+
 ### I have further questions about PGAP. Where can I find more information?
 See the [PGAP FAQs](https://github.com/ncbi/pgap/wiki/FAQ)
 
@@ -49,7 +69,7 @@ One possible reason is failure to connect to SRA. Such failures are reported in 
 ### What is the default options for --machine-type TYPE, --boot-disk-size NUM, and --timeout SECONDS, why would I change them?
 
     --machine-type TYPE
-      Default is "n1-highmem-16" (refer to google cloud documentation), which is suitable for most jobs.  The larger the machine, the faster the job will be. 
+      Default is "n1-highmem-8" (refer to google cloud documentation), which is suitable for most jobs.  The larger the machine, the faster the job will be. 
       There is a point of diminishing returns which will vary per user and their cost/time preferences.
 
     --boot-disk-size NUM
@@ -64,11 +84,11 @@ One possible reason is failure to connect to SRA. Such failures are reported in 
 This message is caused by insufficient compute quota available to your GCP project in the us-central1 zone for RAPT to execute with the default machine: n1-highmem-16. This commonly occur when using a "free GCP" account. The first step is to view your [quotas](https://console.cloud.google.com/iam-admin/quotas). On the line “Compute Engine API – CPUs”, select “All quotas” and find the region(s) where non-zero quota is available. Use the `--regions` parameter to specify a region where you have an alloted quota. You must also select a machine size that is equal or lower than your quota limit, using the `--machine-type` parameter to specify a lower machine size.<br>
 Please note: if you use an instance rather than command shell, the instance is counted as a machine.
  
-### Can I save money by running RAPT on smaller machines?
-Probably not much. By default, RAPT runs on n1-highmem-16 machines, but you can choose a different type of machines with the parameter `--machine-type`. RAPT will run faster on larger machines. We have observed that the run time with 16 CPU is nearly half of what it is with 8 CPU, so there is no cost advantage in running on an 8-CPU machine, based on the [current Google virtual machine cost structure](https://cloud.google.com/compute/vm-instance-pricing). You can save a little by running on n1-standard-16 machines, but be aware that there are some genomes for which PGAP steps require higher memory, so we recommend using highmem machines.
-
 ### Can RAPT run faster?
-Yes. By default, RAPT runs on n1-highmem-16 machines. The performance gain by switching to a larger machine (using the parameter `--machine-type`), such as n1-highmem-32 is likely to be less than 50%. Beware that it would likely increase the [cost of the run](https://cloud.google.com/compute/vm-instance-pricing).
+Yes, by using larger machines. By default, RAPT runs on `n1-highmem-8` machines. You can run RAPT on a larger machine by adjusting the `--machine-type` parameter. In our hands, the runtime decreaes by 30% on average when switching from `n1-highmem-8` machines to `n1-highmem-16` but the cost increases by about 40%, based on the current [Google virtual machine cost structure](https://cloud.google.com/compute/vm-instance-pricing).
+
+### Can I save money by running RAPT on smaller machines?
+By default, RAPT runs on `n1-highmem-8` machines. We do not recommend running RAPT on smaller machines.
 
 ### How do I run on a GCP instance or virtual machine?
 Follow the set-up instruction for running in a Cloud Shell. 
