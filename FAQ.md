@@ -9,7 +9,7 @@ At this time, RAPT only supports [SKESA](https://www.ncbi.nlm.nih.gov/pubmed/302
 
 ### What environments are supported with RAPT?
 At the moment, there are two variations of RAPT;  Google Cloud Platform (GCP) RAPT and Standalone RAPT.
-Please see the respective documentation pages for pre-requisites and instructions: [GCP RAPT](GCP%20RAPT%20In-depth%20Documentation%20and%20Examples), [Standalone RAPT](Standalone%20RAPT%20In-depth%20Documentation%20and%20Recommendations).<br>
+Please see the respective documentation pages for pre-requisites and instructions: [GCP RAPT](GCP_RAPT_doc), [Standalone RAPT](Standalone_RAPT_doc).<br>
 
 ### What information is reported to NCBI?
 For each run of the pipeline, multiple reports will be generated. One at the beginning, and one at the end of each phase of RAPT. These reports help us measure our impact on the community, which in turns helps us get funds, so please report your usage. For more information see the [NCBI privacy policy](https://www.ncbi.nlm.nih.gov/home/about/policies.shtml).  What we collect will look like this:
@@ -26,11 +26,12 @@ For each run of the pipeline, multiple reports will be generated. One at the beg
 Although we recommend always reporting information back to NCBI because this helps us build a better product by understanding usage and errors, you can disable this by adding the following `--no-usage-reporting` to the `run_rapt_gcp.sh` or the `run_rapt.py` job submission command.
 
 ### The taxonomy check step indicates that the organism for my input data is misassigned. What does it mean, and what should I do?
-The [taxonomy check](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6978984/) compares the set of contigs assembled by RAPT to type strain assemblies available in GenBank. A misassignment indicates that the short read sequences passed to RAPT on input come from a different organism than the one provided. 
- - If you have provided a fasta or fastq file with a genus species on input, and if the genus calculated by taxonomy check is different, re-run RAPT with the genus and species suggested by the taxonomy check process. This will guarantee the best annotation quality possible. If the genus is the same but the species is different, there is nothing to do. The annotation produced by RAPT is correct.
-- If you have provided an SRA run on input, please identify another run that fits your needs. Alternatively, you can download the run from SRA and provide the resulting fasta as input to RAPT (`submitfastq` parameter) with the corrected genus species.<br>
+The [taxonomy check done within RAPT with the Average Nucleotide Identity tool](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6978984/) compares the set of contigs assembled by RAPT to type strain assemblies available in GenBank. A misassignment indicates that the short read sequences passed to RAPT on input come from a different organism than the one provided. If you agree with the ANI assessment, and wish to use the ANI-chosen scientific name in the downstream steps, re-run RAPT with the flag `--auto-correct-tax`. This will guarantee the best annotation quality possible.<br>
 
-### Can I make sure RAPT stops if the taxonomy check indicates my sample may be misassinged or contaminated?
+### I am not confident in the taxonomic classification of the organism I sequenced, so the scientific name I can provide is only a guess. Is it acceptable?
+Yes! The [taxonomy check done within RAPT with ANI](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6978984/) can assign a scientific name to your assembly based on its best matching assembly in GenBank that is of well-defined origin. If you run RAPT with the flag `--auto-correct-tax`, the scientific name determined by ANI will override the scientific name you provide on input, resulting in a more accurate annotation. The scientific name in the final results will be the ANI-chosen name.
+
+### Can I make sure RAPT stops if the taxonomy check indicates my sample may be misassigned or contaminated?
 Yes. Add the flag `--stop-on-errors` to the `run_rapt_gcp.sh` or the `run_rapt.py` job submission command and RAPT will stop if the taxonomy check indicates the species assigned to the reads is incorrect or if the read set is contaminated. 
 
 ### What is the cost of running RAPT?

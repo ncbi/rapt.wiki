@@ -3,20 +3,20 @@ RAPT is a NCBI pipeline designed for assembling and annotating short genomic seq
 
 Watch [this short webinar](https://www.youtube.com/watch?v=7trM1pKAVXQ) to get started!
 
-![RAPT](Images/RAPT_context4.png)
+![RAPT](Images/RAPT_context_Apr2022.png)
 
 RAPT is implemented as a *Docker image* for maximal portability. The image is hosted at dockerhub and is publicly accessible. Command line interface scripts are provided on github for download. Copy and paste the following command lines at your linux prompt to download and extract the files:
 ```
-curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.5.1/rapt-v0.5.1.tar.gz
+curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.5.2/rapt-v0.5.2.tar.gz
 tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 
-You should now have two scripts in your directory: `run_rapt_gcp.sh` and `run_rapt.py`. If you have a **Google Cloud Platform** account, you can run [GCP RAPT](GCP%20RAPT%20In-depth%20Documentation%20and%20Examples) with `run_rapt_gcp.sh`. Otherwise you may use the `run_rapt.py` to run [stand-alone RAPT](Standalone%20RAPT%20In-depth%20Documentation%20and%20Recommendations) on any computer as long as it meets a set of minimal requirements.
+You should now have two scripts in your directory: `run_rapt_gcp.sh` and `run_rapt.py`. If you have a **Google Cloud Platform** account, you can run [GCP RAPT](GCP_RAPT_doc) with `run_rapt_gcp.sh`. Otherwise you may use the `run_rapt.py` to run [stand-alone RAPT](Standalone_RAPT_doc) on any computer as long as it meets a set of minimal requirements.
 
 ## Topics
 
-* [GCP RAPT](GCP%20RAPT%20In-depth%20Documentation%20and%20Examples): For users with a Google Cloud Platform account.
-* [Stand-alone RAPT](Standalone%20RAPT%20In-depth%20Documentation%20and%20Recommendations): For users with computers meeting a set of minimal requirements.
+* [GCP RAPT](GCP_RAPT_doc): For users with a Google Cloud Platform account.
+* [Stand-alone RAPT](Standalone_RAPT_doc): For users with computers meeting a set of minimal requirements.
 * [FAQs](FAQ)
 * [Licensing terms](LICENSING%20TERMS)
 * [References](References)

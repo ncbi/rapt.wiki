@@ -7,6 +7,7 @@ Please see our [wiki page](https://github.com/ncbi/rapt/wiki) for References, Li
    * Try RAPT
        * [Starting from an SRA run](#using-sra-as-input-for-running-rapt)<br>
        * [Starting from fastq or fasta files](#using-fastq-files-as-input-for-running-rapt)<br>
+       * [Useful options](#useful-options)<br>
    * [Review the output](#output-gcp)<br>
    * [Additional information](#additional-info-gcp)<br>
    * [run_rapt_gcp.sh usage examples](#usage-gcp)<br>
@@ -52,7 +53,7 @@ Please see our [wiki page](https://github.com/ncbi/rapt/wiki) for References, Li
 2.  Invoke a Cloud Shell
 3.	At your Cloud Shell prompt, download the latest release by executing the following commands:<br>
 ```
-~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.5.1/rapt-v0.5.1.tar.gz
+~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.5.2/rapt-v0.5.2.tar.gz
 ~$ tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 Now you should have the `run_rapt_gcp.sh` script in your current directory.
@@ -104,7 +105,11 @@ Job creation commands:
             collected.
         --stop-on-errors   
             Optional. Do not run PGAP annotation pipeline when the genome sequence is
-            misassigned or contaminated.
+            misassigned or contaminated
+        --auto-correct-tax
+            Optional. If the genome sequence is misassigned or contaminated and ANI predicts
+            an organism with HIGH confidence, use it for PGAP instead of the one provided by
+            the user.
         --regions
             Optional, comma-separated. Specify in which GCP region(s) RAPT should run.
             Note: it should be regions in which you have sufficient CPU quotas (verify
@@ -203,7 +208,7 @@ There are mutiple ways of doing this. Here are two:<br>
 
     ![](./Images/upload4.png)
 
-The organism name assigned to the reads needs to be provided with the `--organism` parameter. It can be the genus species, or the genus only if the species is not defined. The organism name must be known to the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy). The strain can optionally be provided with the `--strain` parameter. <br> 
+The organism name assigned to the reads needs to be provided with the `--organism` parameter. It can be the genus species, or the genus only if the species is not defined. The organism name must be known to the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy). The strain can optionally be provided with the `--strain` parameter. If you are unsure about the name to provide, use the flag `auto-correct-tax` or `stop-on-errors` (see more details in [Useful options](#useful-options)).<br> 
 
 Here is an example command using the file myreads.fastq located in the bucket my_input_bucket. The results will be copied to the bucket my_results_bucket when the job finishes:
 
@@ -247,6 +252,15 @@ For technical details of this job, run:
 ~$ 
 ```
 The results for the job will be available in the bucket you specified after the job is marked 'Done'. Please note that the duration of the job is highly dependent on the size of the genome and may be of several hours.<br>
+
+<a name="useful-options"></a>
+## Useful options
+* `--auto-correct-tax`:<br>
+When set: if the step that evaluates the taxonomic assignment of the assembly (see [the Average Nucleotide Identity tool](https://www.ncbi.nlm.nih.gov/pubmed/29792589)) determines with high confidence that the species that best fits your assembly is different from the name you or SRA provided on input, the annotation process will use the ANI-chosen scientific name, and the ANI-chosen name will appear in the output files.
+When not set (default): the annotation process will use the name provided on input, regardless of the results of ANI.  
+
+* `--stop-on-errors`:<br>   
+When set: if the step that evaluates the taxonomic assignment of the assembly (see [the Average Nucleotide Identity tool](https://www.ncbi.nlm.nih.gov/pubmed/29792589)) determines with high confidence that the species that best fits your assembly is different from the name you provided or SRA on input, or that the assembly is contaminated, RAPT will stop after the taxonomy check and no annotation results will be produced.  
 
 <a name="output-gcp"></a>
 # Review the output

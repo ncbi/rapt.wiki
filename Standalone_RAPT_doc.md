@@ -7,6 +7,7 @@ Please see our [wiki page](https://github.com/ncbi/rapt/wiki) for References, Li
    * Try RAPT
        * [Starting from an SRA run](#example-sra-run)<br>
        * [Starting from fastq or fasta files](#example-fastx)<br>
+       * [Useful options](useful-options)<br>
    * [Review the output](#rapt-output)<br>
    * [Additional information](#additional-info)<br>
 
@@ -44,21 +45,21 @@ You are now ready to run RAPT.<br>
 1. Log into the machine where you wish to run RAPT   
 2. At your command prompt, download the latest release by executing the following commands:<br>  
 ```
-~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.5.1/rapt-v0.5.1.tar.gz
+~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.5.2/rapt-v0.5.2.tar.gz
 ~$ tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 Now you should have the `run_rapt.py` script in your current directory.<br>
 
 3. Run `./run_rapt.py -h` to see the *Stand-alone RAPT* usage information<br>
 
-
 ```
 ~$ ./run_rapt.py -h
 usage: run_rapt.py [-h] [-a ACXN | -q FASTQ | -v | --test] [--organism ORGA]
                    [--strain STRAIN] [--skesa-only] [--no-usage-reporting]
-                   [--stop-on-errors] [-o OUTDIR] [--refdata-dir REFDATA_HUB]
-                   [--pgap-ref PGAP_REF] [--ani-ref ANI_REF] [-c MAXCPU]
-                   [-m MAXMEM] [-D {docker,podman,singularity}]
+                   [--stop-on-errors] [--auto-correct-tax] [-o OUTDIR]
+                   [--refdata-dir REFDATA_HUB] [--pgap-ref PGAP_REF]
+                   [--ani-ref ANI_REF] [-c MAXCPU] [-m MAXMEM]
+                   [-D {docker,podman,singularity}] [-n DOCKER_NETWORK]
 
 Read Assembly and Annotation Pipeline Tool (RAPT)
 
@@ -96,6 +97,9 @@ optional arguments:
                         are collected
   --stop-on-errors      Do not run PGAP annotation pipeline when the genome
                         sequence is misassigned or contaminated
+  --auto-correct-tax    If the genome sequence is misassigned or contaminated
+                        and ANI predicts an organism with HIGH confidence, use
+                        it for PGAP instead of the one provided by the user
   -o OUTDIR, --output-dir OUTDIR
                         Directory to store results and logs. If omitted, use
                         current directory
@@ -117,6 +121,11 @@ optional arguments:
   -D {docker,podman,singularity}, --docker {docker,podman,singularity}
                         Use specified docker compatible program to run RAPT
                         image
+  -n DOCKER_NETWORK, --network DOCKER_NETWORK
+                        Specify the network the container should use. Note:
+                        this parameter is passed directly to the --network
+                        parameter to the container. RAPT does not check the
+                        validity of the argument.
 ~$
 ```   
 
@@ -160,6 +169,15 @@ Here is an example command, providing forward and reverse reads in separate gzip
 RAPT is now running, it may take a long time to finish. To see the progress, track the verbose log file /path/to/current_dir/ATCC_25960_out/verbose.log.
 ~$ 
 ```
+<a name="useful-options"></a>
+## Useful options
+* `--auto-correct-tax`:<br>
+When set: if the step that evaluates the taxonomic assignment of the assembly (see [the Average Nucleotide Identity tool](https://www.ncbi.nlm.nih.gov/pubmed/29792589)) determines with high confidence that the species that best fits your assembly is different from the name you provided on input, the annotation process will use the ANI-chosen scientific name, and the ANI-chosen name will appear in the output files. When not set (default): the annotation process will use the name provided on input, regardless of the results of ANI.
+
+* `--stop-on-errors`:<br>
+When set: if the step that evaluates the taxonomic assignment of the assembly (see [the Average Nucleotide Identity tool](https://www.ncbi.nlm.nih.gov/pubmed/29792589)) determines with high confidence that the species that best fits your assembly is different from the name you provided on input, or that the assembly is contaminated, RAPT will stop after the taxonomy check and no annotation results will be produced.
+
+
 <a name="rapt-output"></a>
 # Review the output
 * Assembly results:<br>
