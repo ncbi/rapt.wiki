@@ -45,7 +45,7 @@ You are now ready to run RAPT.<br>
 1. Log into the machine where you wish to run RAPT   
 2. At your command prompt, download the latest release by executing the following commands:<br>  
 ```
-~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.5.2/rapt-v0.5.2.tar.gz
+~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.5.3/rapt-v0.5.3.tar.gz
 ~$ tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 Now you should have the `run_rapt.py` script in your current directory.<br>
