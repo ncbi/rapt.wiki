@@ -53,7 +53,7 @@ Please see our [wiki page](https://github.com/ncbi/rapt/wiki) for References, Li
 2.  Invoke a Cloud Shell
 3.	At your Cloud Shell prompt, download the latest release by executing the following commands:<br>
 ```
-~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.5.3/rapt-v0.5.3.tar.gz
+~$ curl -sSLo rapt.tar.gz https://github.com/ncbi/rapt/releases/download/v0.5.4/rapt-v0.5.4.tar.gz
 ~$ tar -xzf rapt.tar.gz && rm -f rapt.tar.gz
 ```
 Now you should have the `run_rapt_gcp.sh` script in your current directory.
@@ -282,7 +282,11 @@ When set: if the step that evaluates the taxonomic assignment of the assembly (s
     * annot.gff: annotated genome in GFF3 format<br>
     * annot.sqn: annotated genome in ASN format<br>   
     * annot.faa: multifasta file of the proteins annotated on the genome<br>    
-    * calls.tab: tab-delimited file of the coordinates of detected foreign sequence. Empty if no foreign contaminant was found.<br>   
+    * calls.tab: tab-delimited file of the coordinates of detected foreign sequence. Empty if no foreign contaminant was found.<br>
+    
+* CheckM completeness results:<br>
+    * checkm.txt: Annotated assembly completeness and contamination as calculated by [CheckM](https://github.com/Ecogenomics/CheckM). See a full description of the file format at [this location](https://github.com/Ecogenomics/CheckM/wiki/Reported-Statistics#qa). Note: 1) The CheckM calculation is performed on the proteins produced by PGAP, 2) the set of markers used by CheckM is determined by the species associated with the genome (as provided on input or as overridden by ANI).<br>
+    
  * Execution logs:<br>
     * concise.log: log file containing the major events in a run<br>
     * verbose.log: all messages, with time stamps<br>

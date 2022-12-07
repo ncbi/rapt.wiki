@@ -48,7 +48,7 @@ Nucleic Acids Res. 2015 Jan;43(Database issue):D130-7. doi: 10.1093/nar/gku1063.
 
 [PILER-CR: fast and accurate identification of CRISPR repeats.](https://www.ncbi.nlm.nih.gov/pubmed/17239253)<br>
 Edgar RC.<br>
-BMC Bioinformatics. 2007 Jan 20;8:18.
+BMC Bioinformatics. 2007 Jan 20;8:18.  doi: 10.1186/1471-2105-8-18
 ### CRISPR Recognition Tool (CRT)
 
 [CRISPR recognition tool (CRT): a tool for automatic detection of clustered regularly interspaced palindromic repeats.](https://www.ncbi.nlm.nih.gov/pubmed/17577412)<br>
@@ -59,4 +59,9 @@ BMC Bioinformatics. 2007 Jun 18;8:209.
 [tRNAscan-SE: Searching for tRNA Genes in Genomic Sequences.](https://www.ncbi.nlm.nih.gov/pubmed/31020551)<br>
 Chan PP, Lowe TM.<br>
 Methods Mol Biol. 2019;1962:1-14. doi: 10.1007/978-1-4939-9173-0_1
+
+### CheckM
+[CheckM: assessing the quality of microbial genomes recovered from isolates, single cells, and metagenomes.](https://pubmed.ncbi.nlm.nih.gov/25977477/)<br>
+Parks DH, Imelfort M, Skennerton CT, Hugenholtz P, Tyson GW.<br>
+Genome Res. 2015;25(7):1043-1055. doi: 10.1101/gr.186072.114
 
